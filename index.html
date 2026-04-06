@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ЭП "ЭкоПроект" | Экологические услуги для бизнеса</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #1a2a27;
+            scroll-behavior: smooth;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header & Nav */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 2px 20px rgba(0, 40, 30, 0.06);
+            padding: 18px 0;
+        }
+
+        .nav-flex {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo h1 {
+            font-size: 1.7rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #166d46, #259657);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .logo p {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #4e6b63;
+            margin-top: 4px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #1f3f39;
+            transition: color 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: #1f8a54;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #259657;
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #166d46;
+            transition: 0.2s;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        .btn-outline:hover {
+            background: #eef7f0;
+            border-color: #166d46;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 70px 0 60px;
+            background: linear-gradient(120deg, #f0f9f3 0%, #ffffff 90%);
+        }
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 48px;
+        }
+        .hero-content {
+            flex: 1.2;
+        }
+        .hero-badge {
+            background: #dcf5e6;
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #116b3e;
+            margin-bottom: 24px;
+        }
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #0c362f;
+        }
+        .hero-content p {
+            font-size: 1.1rem;
+            color: #355a51;
+            max-width: 560px;
+            margin-bottom: 32px;
+        }
+        .btn-primary {
+            background: #1a7649;
+            border: none;
+            padding: 14px 36px;
+            border-radius: 44px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 8px 18px rgba(26, 118, 73, 0.2);
+        }
+        .btn-primary:hover {
+            background: #0d5a38;
+            transform: translateY(-2px);
+        }
+        .hero-stats {
+            flex: 0.8;
+            background: white;
+            border-radius: 36px;
+            padding: 32px 28px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+            border: 1px solid #dcf0e5;
+        }
+        .stat-item {
+            margin-bottom: 28px;
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1f784b;
+        }
+        .stat-label {
+            font-weight: 500;
+            color: #588073;
+        }
+
+        /* sections */
+        .section {
+            padding: 80px 0;
+        }
+        .section-light {
+            background: #fafef9;
+        }
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 16px;
+            color: #154e41;
+        }
+        .section-sub {
+            text-align: center;
+            color: #578077;
+            max-width: 720px;
+            margin: 0 auto 56px;
+            font-size: 1.05rem;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 32px;
+        }
+        .service-card {
+            background: white;
+            border-radius: 28px;
+            padding: 28px 24px;
+            transition: all 0.25s;
+            border: 1px solid #e2f0e6;
+            box-shadow: 0 6px 12px -8px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: #bde2ce;
+            box-shadow: 0 20px 28px -16px rgba(26, 118, 73, 0.12);
+        }
+        .card-icon {
+            font-size: 2.3rem;
+            margin-bottom: 18px;
+            color: #1e7e4d;
+        }
+        .service-card h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+        .service-card p {
+            color: #486e64;
+            font-size: 0.9rem;
+            line-height: 1.45;
+            margin-bottom: 16px;
+        }
+        .price-tag {
+            margin-top: 16px;
+            margin-bottom: 12px;
+            background: #eff9f2;
+            padding: 8px 14px;
+            border-radius: 40px;
+            display: inline-block;
+            align-self: flex-start;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #0d613c;
+            border-left: 3px solid #2c9b64;
+        }
+        .price-tag i {
+            margin-right: 6px;
+            font-size: 0.85rem;
+        }
+        .badge-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .badge {
+            background: #ecf9f0;
+            border-radius: 30px;
+            padding: 4px 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #1f784b;
+        }
+
+        /* approach */
+        .approach-wrap {
+            background: #ecf6f0;
+            border-radius: 56px;
+            padding: 56px 48px;
+        }
+        .two-col {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 48px;
+            align-items: center;
+        }
+        .approach-text {
+            flex: 1;
+        }
+        .approach-text h2 {
+            font-size: 1.9rem;
+            margin-bottom: 20px;
+        }
+        .approach-list {
+            list-style: none;
+            margin: 28px 0;
+        }
+        .approach-list li {
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+        }
+        .check {
+            background: #1a7649;
+            color: white;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+        .approach-icon {
+            flex: 0.8;
+            background: #d5ecdf;
+            border-radius: 48px;
+            min-height: 240px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            background-image: radial-gradient(circle at 20% 40%, rgba(26,118,73,0.08) 2%, transparent 2.5%);
+            background-size: 24px 24px;
+        }
+
+        /* contacts */
+        .contact-section {
+            background: white;
+        }
+        .contact-card {
+            background: #f4fbf7;
+            border-radius: 48px;
+            padding: 48px 40px;
+            border: 1px solid #dcefe2;
+        }
+        .contact-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 48px;
+        }
+        .contact-info {
+            flex: 1;
+        }
+        .contact-info h3 {
+            font-size: 1.7rem;
+            margin-bottom: 20px;
+        }
+        .contact-detail {
+            margin: 28px 0;
+        }
+        .contact-detail p {
+            margin: 14px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1rem;
+        }
+        .contact-detail i {
+            width: 28px;
+            color: #1a7649;
+            font-size: 1.2rem;
+        }
+        .work-hours {
+            background: #e5f3eb;
+            padding: 14px 20px;
+            border-radius: 40px;
+            display: inline-block;
+            font-weight: 600;
+        }
+        .form-side {
+            flex: 1;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 32px;
+            border: 1px solid #cce3d7;
+            font-family: inherit;
+            font-size: 0.95rem;
+            background: white;
+            transition: 0.2s;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #2a9d6e;
+            box-shadow: 0 0 0 3px rgba(42,157,110,0.15);
+        }
+        .btn-submit {
+            background: #1a7649;
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 44px;
+            font-weight: 700;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-submit:hover {
+            background: #0e5938;
+        }
+
+        footer {
+            background: #102f28;
+            color: #c2dfd3;
+            padding: 48px 0 28px;
+        }
+        .footer-flex {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 32px;
+            margin-bottom: 40px;
+        }
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #bdf0d5;
+        }
+        .footer-copy {
+            text-align: center;
+            font-size: 0.8rem;
+            border-top: 1px solid #2d594b;
+            padding-top: 28px;
+        }
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e754a;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 500;
+            z-index: 1100;
+            opacity: 0;
+            transition: opacity 0.2s;
+            pointer-events: none;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+        }
+        @media (max-width: 780px) {
+            .nav-flex {
+                flex-direction: column;
+            }
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .contact-card {
+                padding: 32px 24px;
+            }
+            .approach-wrap {
+                padding: 32px 24px;
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="container nav-flex">
+        <div class="logo">
+            <h1>ЭП "ЭкоПроект"</h1>
+            <p>экологические услуги для бизнеса</p>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#services">Услуги</a></li>
+            <li><a href="#approach">О нас</a></li>
+            <li><a href="#contacts">Контакты</a></li>
+        </ul>
+        <button class="btn-outline" id="contactNavBtn">Связаться</button>
+    </div>
+</div>
+
+<main>
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="hero-badge">Экологическое сопровождение бизнеса</div>
+                <h1>Проект НДВ, нормативы образования отходов (НООЛР), экологическая отчетность</h1>
+                <p>Поможем разработать инвентаризацию, нормативы, паспорта отходов и сдать отчётность без штрафов. Работаем с промышленностью, ЖКХ, строительством и МСП.</p>
+                <button class="btn-primary" id="heroContactBtn">Обсудить проект</button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item"><div class="stat-number">150+</div><div class="stat-label">реализованных проектов</div></div>
+                <div class="stat-item"><div class="stat-number">100%</div><div class="stat-label">сдача отчетности в срок</div></div>
+                <div class="stat-item"><div class="stat-number">Санкт-Петербург</div><div class="stat-label">главный офис + регионы РФ</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Услуги с ценами -->
+    <section id="services" class="section section-light">
+        <div class="container">
+            <h2 class="section-title">Экологические услуги «под ключ»</h2>
+            <div class="section-sub">Полный цикл: от инвентаризации до ежегодной отчетности и журналов движения отходов. </strong></div>
+            <div class="services-grid">
+                <div class="service-card"><div class="card-icon"><i class="fas fa-cloud"></i></div><h3>Инвентаризация выбросов</h3><p>Расчет и инвентаризация источников выбросов загрязняющих веществ в атмосферу. Включает выезд и камеральную обработку.</p><div class="price-tag"><i class="fas fa-ruble-sign"></i> от 45 000 ₽</div><div class="badge-list"><span class="badge">Расчеты в УПРЗА</span><span class="badge">Замеры (лаборатория)</span></div></div>
+                <div class="service-card"><div class="card-icon"><i class="fas fa-chart-line"></i></div><h3>Проект НДВ</h3><p>Разработка нормативов допустимых выбросов, согласование в контролирующих органах (РПН).</p><div class="price-tag"><i class="fas fa-ruble-sign"></i> от 65 000 ₽</div><div class="badge-list"><span class="badge">актуальные методики</span><span class="badge">сводные расчеты</span></div></div>
+                <div class="service-card"><div class="card-icon"><i class="fas fa-trash-alt"></i></div><h3>Инвентаризация отходов</h3><p>Полная инвентаризация мест образования и накопления отходов предприятия, фотофиксация.</p><div class="price-tag"><i class="fas fa-ruble-sign"></i> от 35 000 ₽</div><div class="badge-list"><span class="badge">Отходы I-V класса</span></div></div>
+                <div class="service-card"><div class="card-icon"><i class="fas fa-file-alt"></i></div><h3>Проект НООЛР (ПНООЛР)</h3><p>Нормативы образования отходов и лимиты на их размещение, включая технологические процессы.</p><div class="price-tag"><i class="fas fa-ruble-sign"></i> от 50 000 ₽</div><div class="badge-list"><span class="badge">лимиты до 7 лет</span><span class="badge">согласование</span></div></div>
+                <div class="service-card"><div class="card-icon"><i class="fas fa-biohazard"></i></div><h3>Паспорта опасных отходов I-IV класса</h3><p>Разработка паспортов отходов.</p><div class="price-tag"><i class="fas fa-ruble-sign"></i> от 3 500 ₽ / паспорт</div><div class="badge-list"><span class="badge">ФККО 2025</span><span class="badge">аккредитация</span></div></div>
+                <div class="service-card"><div class="card-icon"><i class="fas fa-chalkboard-teacher"></i></div><h3>Программа ПЭК</h3><p>Программа производственного экологического контроля под ваш объект НВОС (I, II, III категории).</p><div class="price-tag"><i class="fas fa-ruble-sign"></i> от 30 000 ₽</div><div class="badge-list"><span class="badge">план-график</span><span class="badge">отчет ПЭК</span></div></div>
+                <div class="service-card"><div class="card-icon"><i class="fas fa-wind"></i></div><h3>Мероприятия НМУ</h3><p>Разработка плана мероприятий при неблагоприятных метеоусловиях для объектов I и II категории.</p><div class="price-tag"><i class="fas fa-ruble-sign"></i> от 25 000 ₽</div><div class="badge-list"><span class="badge">периоды НМУ</span><span class="badge">сокращение выбросов</span></div></div>
+                <div class="service-card"><div class="card-icon"><i class="fas fa-building"></i></div><h3>Постановка на учет (НВОС)</h3><p>Постановка объекта, оказывающего негативное воздействие, на государственный учет (заявка, присвоение категории).</p><div class="price-tag"><i class="fas fa-ruble-sign"></i> от 10 000 ₽</div><div class="badge-list"><span class="badge">код объекта</span><span class="badge">РПН</span></div></div>
+                <div class="service-card"><div class="card-icon"><i class="fas fa-chart-pie"></i></div><h3>Ежегодная экологическая отчетность</h3><p>2-ТП (воздух, отходы, вода), расчет платы за НВОС, декларация о плате, региональный кадастр, отчет ПЭК.</p><div class="price-tag"><i class="fas fa-ruble-sign"></i> от 50 000 ₽ / год (комплекс)</div><div class="badge-list"><span class="badge">РПН</span><span class="badge">статистика</span></div></div>
+                <div class="service-card"><div class="card-icon"><i class="fas fa-book"></i></div><h3>Журналы движения отходов</h3><p>Ведение и оформление журналов учета образования и движения отходов (бумажный/электронный вид).</p><div class="price-tag"><i class="fas fa-ruble-sign"></i> от 2 500 ₽ / журнал</div><div class="badge-list"><span class="badge">типовые формы</span><span class="badge"> учет отходов</span></div></div>
+            </div>
+            <div style="text-align: center; margin-top: 40px; font-size: 0.85rem; color: #4f776b;">
+                <i class="fas fa-chart-simple"></i> *Стоимость рассчитана на основе анализа рынка экологических услуг (СПб, Москва, регионы) — средние значения для типовых предприятий. Окончательная цена зависит от сложности объекта, мощности, количества источников и срочности.
+            </div>
+        </div>
+    </section>
+
+    <!-- О компании + подход -->
+    <section id="approach" class="section">
+        <div class="container approach-wrap">
+            <div class="two-col">
+                <div class="approach-text">
+                    <h2>Экологическая безопасность без бюрократических сложностей</h2>
+                    <p>Мы работаем с промышленными предприятиями, строительными компаниями, объектами ЖКХ и малым бизнесом. Наша задача — не просто сдать отчет, а снизить экологические риски и оптимизировать платежи.</p>
+                    <ul class="approach-list">
+                        <li><span class="check">✓</span> Полное юридическое сопровождение документации</li>
+                        <li><span class="check">✓</span> Снижение платы за НВОС за счет корректных расчетов</li>
+                        <li><span class="check">✓</span> Актуальная база: ФЗ-7, ФЗ-89, приказы Минприроды</li>
+                    </ul>
+                    <button class="btn-primary" id="moreInfoBtn">Получить консультацию</button>
+                </div>
+                <div class="approach-icon">
+                    <i class="fas fa-leaf" style="font-size: 5rem; color: #1a7649;"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты + форма -->
+    <section id="contacts" class="section contact-section">
+        <div class="container">
+            <div class="contact-card">
+                <div class="contact-flex">
+                    <div class="contact-info">
+                        <h3>Свяжитесь с нами</h3>
+                        <p>Оставьте заявку, и наш эксперт по экологии проконсультирует вас в течение часа</p>
+                        <div class="contact-detail">
+                            <p><i class="fas fa-phone-alt"></i> +7-982-903-07-70</p>
+                            <p><i class="fas fa-envelope"></i> eco_proect@bk.ru</p>
+                            <p><i class="fas fa-map-marker-alt"></i> Санкт-Петербург</p>
+                            <div class="work-hours"><i class="far fa-clock"></i> пн-пт с 9:00 – 19:00</div>
+                        </div>
+                    </div>
+                    <div class="form-side">
+                        <form id="callbackForm">
+                            <div class="form-group"><input type="text" id="userName" placeholder="Ваше имя *" required></div>
+                            <div class="form-group"><input type="text" id="userContact" placeholder="Телефон или Email *" required></div>
+                            <div class="form-group">
+                                <select id="serviceInterest">
+                                    <option value="Разработка НДВ/инвентаризация выбросов">НДВ / инвентаризация выбросов</option>
+                                    <option value="Отходы (НООЛР, паспорта, инвентаризация)">Отходы (НООЛР, паспорта)</option>
+                                    <option value="Экологическая отчетность (2-ТП, НВОС)">Экологическая отчетность</option>
+                                    <option value="ПЭК, НМУ, постановка на учет">ПЭК, НМУ, постановка на учет</option>
+                                    <option value="Журналы отходов / комплексное сопровождение">Журналы отходов / комплекс</option>
+                                </select>
+                            </div>
+                            <div class="form-group"><textarea rows="2" id="userMsg" placeholder="Комментарий: задачи, сроки..."></textarea></div>
+                            <button type="submit" class="btn-submit">Отправить заявку →</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-flex">
+            <div><div class="footer-logo">ЭП "ЭкоПроект"</div><p style="margin-top: 10px; max-width: 260px;">Экологические услуги для бизнеса</p></div>
+            <div><h4 style="color:#cae6db;">Контакты</h4><p>📞 +7-982-903-07-70</p><p>✉️ eco_proect@bk.ru</p><p>📍 Санкт-Петербург</p></div>
+            <div><h4 style="color:#cae6db;">Режим работы</h4><p>ПН–ПТ: 9:00 – 19:00</p><p>СБ–ВС: по запросу</p></div>
+        </div>
+        <div class="footer-copy">© 2025 ЭП "ЭкоПроект" — профессиональные экологические услуги. Все цены указаны как среднерыночные, итоговая стоимость после анализа объекта.</div>
+    </div>
+</footer>
+
+<div id="toastMsg" class="toast">✅ Спасибо! Мы свяжемся с вами в ближайшее время.</div>
+
+<script>
+    // Smooth scroll helpers
+    function scrollToSection(id) {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const id = link.getAttribute('href').substring(1);
+            scrollToSection(id);
+        });
+    });
+    document.getElementById('contactNavBtn')?.addEventListener('click', () => scrollToSection('contacts'));
+    document.getElementById('heroContactBtn')?.addEventListener('click', () => scrollToSection('contacts'));
+    document.getElementById('moreInfoBtn')?.addEventListener('click', () => scrollToSection('contacts'));
+
+    // Toast
+    function showToast(msg) {
+        const toast = document.getElementById('toastMsg');
+        if (msg) toast.textContent = msg;
+        toast.style.opacity = '1';
+        setTimeout(() => { toast.style.opacity = '0'; }, 3500);
+    }
+
+    // Form handler
+    const form = document.getElementById('callbackForm');
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('userName').value.trim();
+        const contact = document.getElementById('userContact').value.trim();
+        if (!name || !contact) {
+            alert('Пожалуйста, укажите имя и контактные данные (телефон или email)');
+            return;
+        }
+        const service = document.getElementById('serviceInterest').value;
+        const message = document.getElementById('userMsg').value;
+        console.log('Заявка от ЭП ЭкоПроект:', { name, contact, service, message });
+        showToast(`Спасибо, ${name}! Ваша заявка принята. Эколог свяжется с вами в рабочее время.`);
+        form.reset();
+        // Очищаем все поля
+        document.getElementById('userName').value = '';
+        document.getElementById('userContact').value = '';
+        document.getElementById('userMsg').value = '';
+        document.getElementById('serviceInterest').selectedIndex = 0;
+    });
+</script>
+</body>
+</html>
